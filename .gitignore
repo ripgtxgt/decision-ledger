@@ -1,0 +1,59 @@
+# Secrets / credentials
+secrets/
+*.env
+.env
+.env.*
+*.key
+*.pem
+*credential*
+*credentials*
+.aws/
+auth/
+oauth/
+tokens/
+
+# Data (large, regenerable, contains decision history)
+data/
+backups/
+snapshots/
+outcomes/
+lessons/
+*.jsonl
+*.parquet
+factor_*.json
+t7d_eval/
+baselines/
+
+# Backup files
+*.bak
+*.bak.*
+*.bak-*
+*.bak_*
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# Logs
+*.log
+logs/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build
+build/
+dist/

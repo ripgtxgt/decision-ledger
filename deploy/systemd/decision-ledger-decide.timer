@@ -1,0 +1,12 @@
+[Unit]
+Description=Decision Ledger - 4h decide timer (paper-sim v3)
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=4h
+Unit=decision-ledger-decide.service
+Persistent=true
+AccuracySec=30s
+
+[Install]
+WantedBy=timers.target

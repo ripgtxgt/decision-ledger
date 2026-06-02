@@ -1,0 +1,10 @@
+[Unit]
+Description=Run decision-ledger review every hour
+
+[Timer]
+OnBootSec=5min
+OnUnitActiveSec=1h
+Unit=decision-ledger-review.service
+
+[Install]
+WantedBy=timers.target

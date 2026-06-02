@@ -1,0 +1,13 @@
+[Unit]
+Description=Decision Ledger - 30m snapshot timer
+Documentation=https://x.com/nicjiang7/status/2049128952070066341
+
+[Timer]
+OnBootSec=2min
+OnUnitActiveSec=30min
+Unit=decision-ledger-record.service
+Persistent=true
+AccuracySec=15s
+
+[Install]
+WantedBy=timers.target

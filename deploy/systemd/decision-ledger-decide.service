@@ -1,0 +1,15 @@
+[Unit]
+Description=Decision Ledger - periodic v3 paper-sim decide (BTC + ETH @ claude-haiku-4-5)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/home/ubuntu/.openclaw/workspace/projects/decision-ledger
+Environment=PYTHONPATH=/home/ubuntu/.openclaw/workspace/projects/decision-ledger/src
+Environment=NO_PROXY=127.0.0.1,localhost,generativelanguage.googleapis.com,open-api-v4.coinglass.com,api.coingecko.com,api.alternative.me,api.binance.com,fapi.binance.com,www.deribit.com,gamma-api.polymarket.com
+EnvironmentFile=/home/ubuntu/.openclaw/workspace/projects/decision-ledger/secrets/decision-ledger.env
+ExecStart=/usr/bin/python3 -m decision_ledger decide --symbol BTC --model claude-haiku-4-5-20251001 --horizon 24h
+ExecStart=/usr/bin/python3 -m decision_ledger decide --symbol ETH --model claude-haiku-4-5-20251001 --horizon 24h
+TimeoutStartSec=300
+Nice=10
